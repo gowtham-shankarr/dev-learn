@@ -290,170 +290,129 @@ Content-Type: application/json
   }),
 
   L("git-github-basics", "Git & GitHub Basics", "getting-started", "base", 4, 25, {
-    summary: "Use Git to save snapshots of your code and GitHub to store it online — required skills for every developer job and for deploying to Vercel.",
+    summary: "Git saves snapshots on your computer. GitHub stores them online. Learn the three places your code lives, the daily add → commit → push workflow, and how to fix common push errors.",
     objectives: [
-      "Initialize a Git repository",
-      "Stage, commit, and view history",
-      "Push code to GitHub",
-      "Understand branches at a basic level",
+      "Explain the difference between your folder, Git, and GitHub",
+      "Run git add, commit, and push in the correct order",
+      "Use .gitignore for node_modules and .env files",
+      "Fix a 403 permission error when pushing",
     ],
-    whatIs: `**Git** is version control software on your computer. It records every change you make so you can undo mistakes and collaborate.
+    whatIs: `### Three places your code lives
 
-**GitHub** is a website that hosts Git repositories online. It is like Google Drive, but for code.
+| Place | What it is | Analogy |
+|-------|------------|---------|
+| **Your folder** | Files you edit in VS Code | Your notebook |
+| **Git** | Save history in hidden \`.git\` folder | Save checkpoints in a game |
+| **GitHub** | Code backed up online | Google Drive for code |
 
 \`\`\`
-Your computer (Git)  ──push──▶  GitHub (cloud)  ──deploy──▶  Vercel (live website)
-\`\`\``,
-    whyUse: `Without Git, if you delete a file or break your code, it is gone forever. With Git:
+Your folder  →  git commit  →  git push  →  GitHub
+\`\`\`
 
-- **Undo** any change (\`git checkout\`, \`git revert\`)
-- **Experiment** on branches without breaking main code
-- **Collaborate** — multiple developers work on the same project
-- **Deploy** — Vercel watches your GitHub repo and auto-deploys`,
-    whenToUse: `Use Git from **day one** on every project:
+**Git** = version control on your Mac. **GitHub** = website that hosts repos online. They are not the same thing.
 
-- After finishing a feature → commit
-- Before trying something risky → create a branch
-- When applying for jobs → employers check your GitHub profile
-- When deploying → connect GitHub repo to Vercel`,
+**Key rule:** \`git commit\` saves locally. Only \`git push\` sends code to GitHub.`,
+    whyUse: `Without Git, one mistake can erase hours of work. With Git you can undo changes, collaborate safely, back up to GitHub, and deploy via Vercel.`,
+    whenToUse: `Use Git from day one: commit after each feature, push for backup, branch before risky experiments, connect GitHub before deploying.`,
     steps: [
-      { title: "Install Git", body: "Download from git-scm.com. Verify: run `git --version` in terminal." },
-      { title: "Configure identity", body: "`git config --global user.name 'Your Name'` and `git config --global user.email 'you@email.com'`" },
-      { title: "Initialize repo", body: "Inside your project folder: `git init`. Creates a hidden .git folder." },
-      { title: "First commit", body: "`git add .` (stage all files) → `git commit -m 'Initial commit'` (save snapshot)" },
+      { title: "Install Git", body: "Download from git-scm.com. Run `git --version` in Terminal." },
+      { title: "Set your name and email", body: "`git config --global user.name 'Your Name'` and `git config --global user.email 'you@email.com'`" },
+      { title: "Start a repo", body: "In your project folder: `git init`. Creates hidden `.git` folder." },
+      { title: "Add .gitignore", body: "Create `.gitignore` with `node_modules/`, `.env`, `.DS_Store` before your first commit." },
+      { title: "Save locally", body: "`git add .` then `git commit -m 'Describe what you changed'`" },
       { title: "Push to GitHub", body: "Create repo on github.com → `git remote add origin URL` → `git push -u origin main`" },
     ],
-    example: `### Daily Git workflow
+    example: `### Daily workflow
 
 \`\`\`bash
-# Check what changed
 git status
-
-# See exact line changes
-git diff
-
-# Stage specific file
-git add index.html
-
-# Commit with descriptive message
+git add .
 git commit -m "Add contact form to homepage"
-
-# Push to GitHub
 git push
-
-# View commit history
-git log --oneline
 \`\`\`
 
-### Good commit messages
+### Fix 403 "Permission denied"
+
+Your Mac is logged into the wrong GitHub account, or you lack write access to that repo.
 
 \`\`\`bash
-# BAD
-git commit -m "fix"
-git commit -m "stuff"
-
-# GOOD
-git commit -m "Fix navbar overlap on mobile screens"
-git commit -m "Add user login form with email validation"
+git remote set-url origin https://github.com/YOUR_USERNAME/your-repo.git
 \`\`\``,
-    realWorld: `Linux, React, VS Code, and this DevLearn app all use Git. Companies require pull requests (PRs) — you push a branch, teammates review code, then merge to main.`,
-    commonMistakes: `1. **Committing secrets** — never commit .env files with API keys. Use .gitignore.
-
-2. **Huge commits** — commit small, logical changes ("Add header" not "everything I did this week").
-
-3. **Not pushing to GitHub** — local Git alone does not protect against hard drive failure.
-
-4. **Writing vague messages** — future you will not remember what "fix" means.`,
-    tryIt: `### Practice Exercise
-
-1. Create folder \`git-practice\` with an index.html file
-2. Run \`git init\`
-3. \`git add .\` and \`git commit -m "Add hello page"\`
-4. Edit the HTML — add a second paragraph
-5. Commit again: \`git commit -am "Add second paragraph"\`
-6. Run \`git log --oneline\` — you should see 2 commits
-
-**Bonus:** Create a free GitHub account and push your repo.`,
+    realWorld: `Every professional project uses Git. Companies use pull requests. Vercel deploys when you push to main.`,
+    commonMistakes: `1. **Thinking commit = push** — commit is local only; push uploads to GitHub.
+2. **Committing .env or node_modules** — add them to .gitignore.
+3. **403 permission denied** — wrong GitHub account or pushing to someone else's repo.
+4. **Vague messages** — "fix" tells you nothing later.`,
+    tryIt: `1. Create \`git-practice\` with index.html → \`git init\`
+2. Add \`.gitignore\` → \`git add .\` → \`git commit -m "Add hello page"\`
+3. Edit HTML → commit again → \`git log --oneline\` (2 commits)
+4. **Bonus:** Push to your own GitHub repo.`,
     quiz: [
-      q("git commit saves…", ["Code to GitHub only", "A snapshot of staged changes locally", "A CSS file", "Browser cache"], 1),
-      q("git push sends your commits to…", ["VS Code", "Remote repository like GitHub", "The browser", "npm registry"], 1),
+      q("git commit saves your code…", ["Directly to GitHub", "Locally on your computer only", "In the browser", "In package.json"], 1),
+      q("git push sends your commits to…", ["VS Code", "GitHub (remote repository)", "npm registry", "Your .gitignore file"], 1),
       q(".gitignore tells Git to…", ["Delete files", "Skip tracking certain files", "Format code", "Run tests"], 1),
+      q("A 403 on git push usually means…", ["Git not installed", "Wrong account or no write access", "Need npm install", "HTML syntax error"], 1),
     ],
   }),
 
   L("npm-package-managers", "npm & Package Managers", "getting-started", "base", 5, 22, {
-    summary: "Use npm to install libraries (like React) and run scripts — the standard way to manage modern JavaScript projects.",
+    summary: "npm downloads ready-made JavaScript libraries (like React) and runs project commands. Learn Node, package.json, node_modules, and the difference between npm install and npm run.",
     objectives: [
-      "Understand what npm and package.json do",
-      "Install and remove packages",
-      "Run npm scripts like dev and build",
-      "Know what node_modules is and why it is gitignored",
+      "Explain Node.js, npm, and package.json in simple terms",
+      "Install a package and use it in a JavaScript file",
+      "Know the difference between npm install and npm run",
+      "Understand why node_modules stays in .gitignore",
     ],
-    whatIs: `**npm** (Node Package Manager) downloads and manages JavaScript libraries for your project. It comes free when you install **Node.js**.
+    whatIs: `### Three things — do not mix them up
 
-**package.json** is the config file listing your project's dependencies and scripts — like a recipe card for your app.`,
-    whyUse: `Nobody writes everything from scratch. Need dates formatted? Use \`date-fns\`. Need icons? Use \`lucide-react\`. npm installs these in seconds.
+| Thing | What it does | Analogy |
+|-------|--------------|---------|
+| **Node.js** | Runs JavaScript on your computer | JavaScript engine for your Mac |
+| **npm** | Downloads code libraries (packages) | App store for JavaScript |
+| **package.json** | Lists what your project needs | Shopping list + recipe card |
 
-npm also runs scripts: \`npm run dev\` starts your dev server, \`npm run build\` creates production files.`,
-    whenToUse: `Use npm whenever you work with:
-
-- **React, Next.js, Angular** — all installed via npm
-- **Build tools** — TypeScript compiler, Tailwind, ESLint
-- **Any modern JS project** — if you see package.json, you need npm`,
-    steps: [
-      { title: "Install Node.js", body: "Download from nodejs.org (LTS version). This installs both node and npm." },
-      { title: "Verify", body: "Run `node --version` and `npm --version` in terminal." },
-      { title: "Create project", body: "`mkdir my-app && cd my-app && npm init -y` creates package.json." },
-      { title: "Install a package", body: "`npm install lodash` adds it to node_modules and package.json." },
-      { title: "Run scripts", body: "Add `\"dev\": \"node server.js\"` to scripts in package.json. Run with `npm run dev`." },
-    ],
-    example: `### package.json example
-
-\`\`\`json
-{
-  "name": "my-todo-app",
-  "version": "1.0.0",
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
-  },
-  "dependencies": {
-    "react": "^19.0.0",
-    "next": "^16.0.0"
-  },
-  "devDependencies": {
-    "typescript": "^5.0.0"
-  }
-}
+\`\`\`
+package.json lists needs  →  npm install downloads them  →  node_modules folder fills up
 \`\`\`
 
-### Common commands
+**Key rule:** \`npm install\` downloads packages. \`npm run dev\` runs a script. They do different jobs.`,
+    whyUse: `Nobody writes everything from scratch. React, date libraries, icons — all installed via npm in seconds. \`npm run dev\` starts your dev server. Vercel runs the same commands when you deploy.`,
+    whenToUse: `Any project with package.json: React, Next.js, Angular. After cloning from GitHub — always \`npm install\` first, then \`npm run dev\`.`,
+    steps: [
+      { title: "Install Node.js LTS", body: "Download from nodejs.org. Run `node --version` and `npm --version` in Terminal." },
+      { title: "Create package.json", body: "`mkdir npm-test && cd npm-test && npm init -y` creates your shopping list file." },
+      { title: "Install a package", body: "`npm install dayjs` downloads into node_modules/ and updates package.json." },
+      { title: "Use the package", body: "Create index.js, import dayjs, run with `node index.js`." },
+      { title: "Add to .gitignore", body: "Add `node_modules/` to .gitignore — never commit this folder to Git." },
+    ],
+    example: `### npm install vs npm run
+
+| Command | Does what |
+|---------|-----------|
+| \`npm install\` | Downloads packages |
+| \`npm run dev\` | Runs the "dev" script |
+
+### After cloning any repo
 
 \`\`\`bash
-npm install          # Install all deps from package.json
-npm install axios    # Add axios package
-npm uninstall axios  # Remove it
-npm run dev          # Run "dev" script
-npm update           # Update packages
+git clone <url>
+cd project
+npm install    # always first
+npm run dev    # start the app
 \`\`\``,
-    realWorld: `This DevLearn app has 500+ packages in node_modules (React, Next.js, Tailwind, Sandpack, etc.). You installed them all with one command: \`npm install\`. Production apps on Vercel run \`npm install\` then \`npm run build\` automatically.`,
-    commonMistakes: `1. **Committing node_modules to Git** — it is huge. Add node_modules/ to .gitignore. Others run npm install.
-
-2. **Installing globally when you should not** — prefer local project installs (\`npm install pkg\` not \`npm install -g pkg\`).
-
-3. **Deleting package-lock.json** — it locks exact versions. Keep it in Git for consistent installs.`,
-    tryIt: `### Practice Exercise
-
-1. Create folder \`npm-test\`, run \`npm init -y\`
-2. Run \`npm install dayjs\` (a date library)
-3. Create \`index.js\`: \`const dayjs = require('dayjs'); console.log(dayjs().format('YYYY-MM-DD'));\`
-4. Run \`node index.js\` — prints today's date
-5. Open package.json — see dayjs under dependencies`,
+    realWorld: `DevLearn has 500+ packages from one npm install. Vercel runs npm install + npm run build on every git push.`,
+    commonMistakes: `1. **npm install vs npm run** — install downloads; run executes scripts.
+2. **Skipping npm install after clone** — #1 reason projects "don't work".
+3. **Committing node_modules** — huge folder; add to .gitignore.
+4. **Deleting package-lock.json** — keep it for identical installs.`,
+    tryIt: `1. \`npm-test\` folder → \`npm init -y\` → \`npm install dayjs\`
+2. Create index.js using dayjs → \`node index.js\` prints today's date
+3. Add \`node_modules/\` to \`.gitignore\``,
     quiz: [
-      q("package.json lists…", ["HTML tags", "Dependencies and scripts", "CSS colors", "Database passwords"], 1),
-      q("node_modules contains…", ["Your Git history", "Installed package code", "Browser cache", "Compiled CSS only"], 1),
-      q("npm run dev executes…", ["A script named dev from package.json", "Deletes the project", "Opens Chrome", "Commits to Git"], 0),
+      q("npm is mainly used to…", ["Write HTML", "Download and manage JavaScript packages", "Deploy to Vercel", "Replace Git"], 1),
+      q("node_modules contains…", ["Git history", "Downloaded package code", "Browser cache", "Only your files"], 1),
+      q("npm install does…", ["Runs the dev server", "Downloads packages from package.json", "Commits to GitHub", "Opens VS Code"], 1),
+      q("npm run dev does…", ["Downloads React", "Runs the 'dev' script from package.json", "Deletes node_modules", "Creates .git folder"], 1),
     ],
   }),
 

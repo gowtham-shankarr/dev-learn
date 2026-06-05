@@ -2,7 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle, BookOpen, FlaskConical, HelpCircle, Star } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle,
+  BookOpen,
+  FlaskConical,
+  HelpCircle,
+  Star,
+  StickyNote,
+} from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -17,6 +26,7 @@ import type { Lesson } from "@/lib/types";
 import { getNextIncompleteLesson } from "@/content/track-utils";
 import {
   getLessonId,
+  getLessonNote,
   markLessonComplete,
   setLastVisited,
   getProgress,
@@ -46,14 +56,24 @@ export function LessonView({
   const [bookmarked, setBookmarked] = useState(false);
   const [quizScore, setQuizScore] = useState<number | null>(null);
   const [suggestedNext, setSuggestedNext] = useState<ReturnType<typeof getNextIncompleteLesson>>(null);
+  const [hasSavedNotes, setHasSavedNotes] = useState(false);
 
-  useEffect(() => {
-    setLastVisited(lessonId);
+  function refreshLessonState() {
     const progress = getProgress();
     setIsComplete(progress.completedLessons.includes(lessonId));
     setBookmarked(isBookmarked(lessonId));
     setQuizScore(progress.quizScores[lessonId] ?? null);
     setSuggestedNext(getNextIncompleteLesson(progress.completedLessons));
+    setHasSavedNotes(getLessonNote(lessonId).trim().length > 0);
+  }
+
+  useEffect(() => {
+    setLastVisited(lessonId);
+    refreshLessonState();
+
+    const onProgressUpdate = () => refreshLessonState();
+    window.addEventListener("progress-update", onProgressUpdate);
+    return () => window.removeEventListener("progress-update", onProgressUpdate);
   }, [lessonId]);
 
   function handleMarkComplete() {
@@ -178,6 +198,12 @@ export function LessonView({
             <TabsTrigger value="quiz" className="gap-1.5">
               <HelpCircle className="h-4 w-4" /> Quiz
             </TabsTrigger>
+            <TabsTrigger value="notes" className="gap-1.5">
+              <StickyNote className="h-4 w-4" /> Notes
+              {hasSavedNotes && (
+                <span className="ml-0.5 h-2 w-2 rounded-full bg-primary" aria-label="Has saved notes" />
+              )}
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="tutorial" className="mt-6 max-w-4xl">
@@ -242,6 +268,12 @@ export function LessonView({
               </CardContent>
             </Card>
 
+          </TabsContent>
+
+          <TabsContent value="notes" className="mt-6 max-w-2xl">
+            <p className="mb-4 text-sm text-muted-foreground">
+              Notes you save here stay on <strong>this lesson page</strong>. Open the Notes tab anytime to read or edit them.
+            </p>
             <LessonNotes lessonId={lessonId} />
           </TabsContent>
 

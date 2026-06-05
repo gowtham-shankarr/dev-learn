@@ -11,6 +11,7 @@ import {
   HelpCircle,
   Play,
   Star,
+  StickyNote,
   Target,
 } from "lucide-react";
 import { TrackCard } from "@/components/learning/lesson-card";
@@ -22,6 +23,7 @@ import { Badge } from "@/components/ui/badge";
 import { tracks, trackMeta } from "@/content/tracks";
 import {
   getGlobalProgress,
+  getLessonsWithNotes,
   getProgress,
   getQuizSummary,
   getStudyStreak,
@@ -47,6 +49,7 @@ function useDashboardStats(totalLessons: number) {
     resume: null as ReturnType<typeof resolveLessonRef>,
     next: null as ReturnType<typeof getNextIncompleteLesson>,
     bookmarks: [] as string[],
+    notes: [] as { lessonId: string; note: string }[],
     hasActivity: false,
     minutesRemaining: 0,
     trackProgress: [] as { id: string; title: string; completed: number; total: number; percent: number }[],
@@ -94,6 +97,7 @@ function useDashboardStats(totalLessons: number) {
       resume,
       next,
       bookmarks: progress.bookmarkedLessons,
+      notes: getLessonsWithNotes(),
       hasActivity: progress.completedLessons.length > 0 || !!progress.lastVisited,
       minutesRemaining: Math.max(0, totalMinutes - completedMinutes),
       trackProgress,
@@ -232,6 +236,39 @@ export function StudyDashboard() {
           ))}
         </CardContent>
       </Card>
+
+      {stats.notes.length > 0 && (
+        <Card className="mt-6">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <StickyNote className="h-5 w-5" /> Your notes
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            {stats.notes.map(({ lessonId, note }) => {
+              const ref = resolveLessonRef(lessonId);
+              if (!ref) return null;
+              const preview = note.trim().split("\n")[0];
+              return (
+                <Link
+                  key={lessonId}
+                  href={`/learn/${ref.trackId}/${ref.slug}`}
+                  className="block rounded-lg border p-3 transition-colors hover:bg-accent"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-medium">{ref.lessonTitle}</p>
+                      <p className="text-sm text-muted-foreground">{ref.trackTitle}</p>
+                      <p className="mt-2 line-clamp-2 text-sm text-foreground/80">{preview}</p>
+                    </div>
+                    <StickyNote className="h-4 w-4 shrink-0 text-muted-foreground" />
+                  </div>
+                </Link>
+              );
+            })}
+          </CardContent>
+        </Card>
+      )}
 
       {stats.bookmarks.length > 0 && (
         <Card className="mt-6">

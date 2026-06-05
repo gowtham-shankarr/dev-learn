@@ -113,6 +113,13 @@ export function getLessonNote(lessonId: string): string {
   return getProgress().lessonNotes[lessonId] ?? "";
 }
 
+export function getLessonsWithNotes(): { lessonId: string; note: string }[] {
+  return Object.entries(getProgress().lessonNotes)
+    .filter(([, note]) => note.trim().length > 0)
+    .map(([lessonId, note]) => ({ lessonId, note }))
+    .sort((a, b) => a.lessonId.localeCompare(b.lessonId));
+}
+
 export function getLessonId(track: string, slug: string): string {
   return `${track}/${slug}`;
 }

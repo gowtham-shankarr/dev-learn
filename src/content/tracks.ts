@@ -18,7 +18,7 @@ export const trackMeta = [
     "color": "bg-violet-500",
     "order": 0,
     "lessonCount": 8,
-    "estimatedMinutes": 245
+    "estimatedMinutes": 270
   },
   {
     "id": "html",

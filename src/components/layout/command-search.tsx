@@ -52,7 +52,15 @@ export function CommandSearch({ variant = "default" }: { variant?: "default" | "
       >
         <Search className="h-4 w-4" />
         <span className="flex-1 text-left">Search lessons...</span>
-        <kbd className="hidden rounded border bg-muted px-1.5 text-xs sm:inline">⌘K</kbd>
+        <kbd
+          className={
+            variant === "header"
+              ? "hidden rounded border border-white/20 bg-white/10 px-1.5 text-xs text-header-foreground/80 sm:inline"
+              : "hidden rounded border bg-muted px-1.5 text-xs text-muted-foreground sm:inline"
+          }
+        >
+          ⌘K
+        </kbd>
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="overflow-hidden border-border bg-popover p-0 shadow-xl">

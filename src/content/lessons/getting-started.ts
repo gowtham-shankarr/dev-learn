@@ -7,15 +7,15 @@ export const getting_startedLessons: Lesson[] = [
     "track": "getting-started",
     "level": "base",
     "order": 1,
-    "estimatedMinutes": 30,
-    "summary": "Web development is building sites and apps people open in a browser. This lesson maps frontend vs backend, traces a URL from click to screen, and shows the exact learning path this course follows — so you know what you are building toward.",
+    "estimatedMinutes": 32,
+    "summary": "Web development is building websites and apps people open in a browser. This lesson explains frontend vs backend in plain English, shows what happens when you visit a URL, and maps the exact learning path this course follows.",
     "objectives": [
       "Define web development and name the three core frontend languages",
       "Separate frontend (visible UI) from backend (server logic and data)",
       "Trace DNS → HTTP → render when you visit a URL",
       "List the course order: HTML → CSS → JavaScript → TypeScript → React/Angular"
     ],
-    "whatIs": "### What web developers build\n\n**Web development** is creating **websites** and **web applications** that run in browsers (Chrome, Safari, Firefox, Edge). Users type a URL or tap a link — your code runs on their device and talks to servers over the internet.\n\n### Frontend vs backend\n\n| Layer | What it is | Technologies you will learn |\n|-------|------------|----------------------------|\n| **Frontend** | Everything users see and click | HTML, CSS, JavaScript, TypeScript, React |\n| **Backend** | Servers, databases, APIs, auth | Later tracks (Node, APIs) — not day one |\n\n**Restaurant analogy:**\n- Frontend = dining room, menu, plates (what customers experience)\n- Backend = kitchen, recipes, inventory (hidden work that powers the meal)\n\n### The frontend stack in this course\n\n```\nHTML     → structure (headings, forms, links)\nCSS      → design (colors, layout, responsive)\nJavaScript → interactivity (clicks, data, animations)\nTypeScript → safer JavaScript (catch bugs before run)\nReact      → large apps from reusable components\n```\n\n### What happens when you press Enter on a URL\n\n1. **DNS** turns `developer.mozilla.org` into a server IP address\n2. **HTTPS** opens a secure connection to that server\n3. Browser sends **HTTP GET** — \"give me this page\"\n4. Server responds with **HTML** (+ links to CSS, JS, images)\n5. Browser **parses HTML**, applies **CSS**, runs **JavaScript**, paints the page\n\nYou will debug every step of this chain in later lessons (Network tab, DevTools, deploy).",
+    "whatIs": "### What is web development?\n\n**Web development** means building **websites** and **web apps** that people open in a browser (Chrome, Safari, Firefox). You write code → users visit a URL → your code runs on their screen.\n\n### Frontend vs backend — the most important split\n\n| | **Frontend** | **Backend** |\n|---|-------------|-------------|\n| **What users see?** | Yes — buttons, colors, text | No — hidden behind the scenes |\n| **Runs where?** | In the user's browser | On a remote server |\n| **You learn it when?** | Right now (this course) | Later tracks |\n\n**Restaurant analogy:**\n- **Frontend** = dining room, menu, plates (what customers see and touch)\n- **Backend** = kitchen, recipes, inventory (work you never see, but powers everything)\n\nWhen you click \"Add to Cart\" on Amazon, the **button** is frontend. Saving your cart to a database is **backend**.\n\n### The frontend stack in this course\n\n```\nHTML     → structure (headings, forms, links)\nCSS      → design (colors, layout, responsive)\nJavaScript → interactivity (clicks, data, animations)\nTypeScript → safer JavaScript (catch bugs before run)\nReact      → large apps from reusable components\n```\n\n### What happens when you press Enter on a URL\n\n1. **DNS** turns `developer.mozilla.org` into a server IP address\n2. **HTTPS** opens a secure connection to that server\n3. Browser sends **HTTP GET** — \"give me this page\"\n4. Server responds with **HTML** (+ links to CSS, JS, images)\n5. Browser **parses HTML**, applies **CSS**, runs **JavaScript**, paints the page\n\nYou will debug every step of this chain in later lessons (Network tab, DevTools, deploy).",
     "whyUse": "Every business needs the web — banks, shops, schools, hospitals, social media. Jobs are global and remote-friendly. You only need a laptop and free tools; no CS degree required. Confusion in week one is normal — practice beats passive watching.",
     "whenToUse": "Build a **portfolio**, **landing page**, **todo app**, or **dashboard**. Skip pure web dev for native iOS/Android (different stacks) — though many 'apps' are web views inside a shell.",
     "steps": [
@@ -108,15 +108,15 @@ export const getting_startedLessons: Lesson[] = [
     "track": "getting-started",
     "level": "base",
     "order": 2,
-    "estimatedMinutes": 32,
-    "summary": "Your dev environment is VS Code, a browser, terminal, and Git. This lesson walks through install, four essential extensions, folder setup, and Live Server preview — the exact workflow you will use every day.",
+    "estimatedMinutes": 34,
+    "summary": "Before writing code, you need four free tools: VS Code, a browser, Terminal, and Git. This lesson installs everything step by step and previews your first HTML page in the browser.",
     "objectives": [
       "Install VS Code and extensions: Live Server, Prettier, ESLint, GitLens",
       "Create a project folder and index.html from the terminal",
       "Run pwd, ls, cd, mkdir confidently",
       "Preview HTML with Live Server and confirm auto-refresh on save"
     ],
-    "whatIs": "### Development environment = your daily toolkit\n\n| Tool | Role |\n|------|------|\n| **VS Code** | Write and organize code |\n| **Browser** | Test how pages look and behave |\n| **Terminal** | Run commands: npm, git, mkdir |\n| **Git** | Snapshot history (next lesson) |\n\nProfessionals do not use Notepad or Word. Editors give **syntax highlighting**, **autocomplete**, **integrated terminal**, and **extensions** that match team standards.\n\n### VS Code layout\n\n```\n┌─────────────────────────────────────────┐\n│  EXPLORER  │  EDITOR (your code)      │\n│  (files)   │                          │\n├────────────┴────────────────────────────┤\n│  TERMINAL (npm, git, node)              │\n└─────────────────────────────────────────┘\n```\n\n### Extensions to install now\n\n1. **Live Server** — local preview with auto-refresh\n2. **Prettier** — consistent formatting on save\n3. **ESLint** — catches JS mistakes early\n4. **GitLens** — blame, history inline (pairs with Git lesson)\n\nOpen Extensions: square icon on left sidebar → search name → Install.",
+    "whatIs": "### Your dev environment = four free tools\n\nThink of these as your workshop. Set them up once, use them every day:\n\n| Tool | What it does | Analogy |\n|------|--------------|---------|\n| **VS Code** | Where you write and organize code | Your workbench |\n| **Browser** | Where you test how pages look | Your preview window |\n| **Terminal** | Where you type commands (npm, git) | Your control panel |\n| **Git** | Saves snapshots of your code | Save points (next lesson) |\n\nProfessionals never use Notepad or Word. VS Code gives you **colored syntax**, **auto-complete**, a **built-in terminal**, and **extensions** that add superpowers.\n\n### VS Code layout\n\n```\n┌─────────────────────────────────────────┐\n│  EXPLORER  │  EDITOR (your code)      │\n│  (files)   │                          │\n├────────────┴────────────────────────────┤\n│  TERMINAL (npm, git, node)              │\n└─────────────────────────────────────────┘\n```\n\n### Extensions to install now\n\n1. **Live Server** — local preview with auto-refresh\n2. **Prettier** — consistent formatting on save\n3. **ESLint** — catches JS mistakes early\n4. **GitLens** — blame, history inline (pairs with Git lesson)\n\nOpen Extensions: square icon on left sidebar → search name → Install.",
     "whyUse": "Set up once, save hundreds of hours. Teams share `.vscode/extensions.json` so everyone uses the same tools. Terminal commands are how you install React, run builds, and deploy — not optional for modern web dev.",
     "whenToUse": "Before writing any project code. VS Code every session; terminal for npm and git; browser DevTools whenever something looks wrong.",
     "steps": [
@@ -214,15 +214,15 @@ export const getting_startedLessons: Lesson[] = [
     "track": "getting-started",
     "level": "base",
     "order": 3,
-    "estimatedMinutes": 28,
-    "summary": "URLs, DNS, and HTTP connect your browser to servers worldwide. This lesson breaks down each part, walks the request/response cycle, and teaches status codes 200/404/500 — essential for debugging any app.",
+    "estimatedMinutes": 30,
+    "summary": "When you visit a website, your browser talks to a server across the internet. This lesson explains URLs, DNS, and HTTP in plain English — plus the status codes (200, 404, 500) you will see when debugging.",
     "objectives": [
       "Parse protocol, domain, path, and query in a URL",
       "Explain DNS as domain → IP lookup",
       "Describe HTTP GET request and response body",
       "Read status codes 200, 301, 404, 500 in Network tab"
     ],
-    "whatIs": "### Internet = computers + agreed rules (protocols)\n\nFor web developers the key protocol is **HTTP** (HyperText Transfer Protocol). Browsers and servers speak HTTP to exchange HTML, CSS, JS, images, and JSON.\n\n### Journey when you visit a page\n\n```\n1. You type URL\n2. DNS resolves domain → IP (e.g. 151.101.x.x)\n3. TCP + TLS connect (HTTPS = port 443, encrypted)\n4. Browser sends HTTP request (GET /path)\n5. Server responds: status + headers + body\n6. Browser renders HTML, fetches linked assets\n```\n\n### URL anatomy\n\n```\nhttps://shop.example.com/products?id=42&ref=google\n└─┬─┘   └──────┬──────┘└──┬──┘ └────┬────┘\nprotocol   domain      path    query string\n```\n\n### HTTP simplified\n\n**Request:**\n```http\nGET /api/users HTTP/1.1\nHost: api.example.com\nAccept: application/json\n```\n\n**Response:**\n```http\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"users\": [{\"name\": \"Alice\"}]}\n```\n\n### Status codes you will see daily\n\n| Code | Meaning |\n|------|---------|\n| 200 | OK — success |\n| 301/302 | Redirect |\n| 404 | Not found — wrong path |\n| 500 | Server error — backend bug |",
+    "whatIs": "### How visiting a website actually works\n\nWhen you type a URL and press Enter, six things happen:\n\n```\n1. You type: https://example.com/about\n2. DNS looks up the domain → finds server IP address (like a phone book)\n3. Browser connects securely (HTTPS = encrypted)\n4. Browser asks: \"Give me the /about page\" (HTTP request)\n5. Server replies with HTML + status code (HTTP response)\n6. Browser renders the page, loads CSS, images, JavaScript\n```\n\n**HTTP** (HyperText Transfer Protocol) is the language browsers and servers use to talk. You will see HTTP in the Network tab every time you debug.\n\n### URL anatomy\n\n```\nhttps://shop.example.com/products?id=42&ref=google\n└─┬─┘   └──────┬──────┘└──┬──┘ └────┬────┘\nprotocol   domain      path    query string\n```\n\n### HTTP simplified\n\n**Request:**\n```http\nGET /api/users HTTP/1.1\nHost: api.example.com\nAccept: application/json\n```\n\n**Response:**\n```http\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"users\": [{\"name\": \"Alice\"}]}\n```\n\n### Status codes you will see daily\n\n| Code | Meaning |\n|------|---------|\n| 200 | OK — success |\n| 301/302 | Redirect |\n| 404 | Not found — wrong path |\n| 500 | Server error — backend bug |",
     "whyUse": "Debug faster: is the server down or is my fetch URL wrong? Interviewers ask this. Deployment (Vercel) is your code answering HTTP requests on a public server.",
     "whenToUse": "404 page missing; API fails in Network tab; slow page (too many/large requests); CORS errors (later track).",
     "steps": [
@@ -315,75 +315,97 @@ export const getting_startedLessons: Lesson[] = [
     "track": "getting-started",
     "level": "base",
     "order": 4,
-    "estimatedMinutes": 32,
-    "summary": "Git snapshots code on your machine; GitHub stores it online. This lesson covers init, add, commit, push, .gitignore, and branches — the workflow required for jobs, collaboration, and Vercel deploy.",
+    "estimatedMinutes": 38,
+    "summary": "Git saves snapshots of your code on your computer. GitHub stores those snapshots online. This lesson explains the three places your code lives, the five commands you use every day, and how to fix common push errors — in plain English.",
     "objectives": [
-      "Run git init, add, commit with clear messages",
-      "Configure user.name and user.email globally",
-      "Push a local repo to GitHub with remote origin",
-      "Use .gitignore for node_modules and .env"
+      "Explain the difference between your folder, Git, and GitHub",
+      "Run git add, commit, and push in the correct order",
+      "Create a .gitignore so secrets and node_modules stay off GitHub",
+      "Fix a 403 permission error when pushing to the wrong account"
     ],
-    "whatIs": "### Git vs GitHub\n\n| | Git | GitHub |\n|---|-----|--------|\n| **What** | Version control on your PC | Website hosting Git repos |\n| **Analogy** | Save checkpoints in a game | Cloud backup + collaboration |\n\n```\nLaptop (git commit) → push → GitHub (cloud) → Vercel watches → live URL\n```\n\n### Core concepts\n\n- **Repository (repo)** — folder + full history\n- **Commit** — named snapshot of staged files\n- **Branch** — parallel line of work (main = primary)\n- **Remote** — copy on GitHub (origin)\n- **Push** — upload commits to remote\n\n### Daily commands\n\n```bash\ngit status          # what changed?\ngit add index.html  # stage file\ngit commit -m \"Add contact section\"\ngit push            # send to GitHub\ngit log --oneline   # history\n```",
-    "whyUse": "Undo mistakes, experiment on branches, collaborate via pull requests, deploy from GitHub. Employers review your GitHub. Local-only Git dies with your hard drive.",
-    "whenToUse": "Day one on every project. Commit after each logical feature. Push before deploy. Branch before risky experiments.",
+    "whatIs": "### Three places your code lives\n\nMost beginners mix these up. Keep them separate:\n\n| Place | What it is | Real-world analogy |\n|-------|------------|-------------------|\n| **Your folder** | The files you edit in VS Code | Your notebook |\n| **Git** | Save history stored in a hidden `.git` folder on your Mac | Save checkpoints in a video game |\n| **GitHub** | Your code backed up on the internet | Google Drive for code |\n\n```\nYour folder  →  git commit (local save)  →  git push  →  GitHub (online backup)\n```\n\n### Git vs GitHub — not the same thing\n\n| | **Git** | **GitHub** |\n|---|---------|------------|\n| **Where** | On your computer | On the web (github.com) |\n| **Job** | Track every change you make | Store repos + collaborate |\n| **Works offline?** | Yes | No — needs internet |\n\n### Words you will hear\n\n- **Repository (repo)** — your project folder + all its save history\n- **Stage** — mark files as ready to save (`git add`)\n- **Commit** — take a named snapshot on your computer (`git commit`)\n- **Push** — upload your commits to GitHub (`git push`)\n- **Remote** — the GitHub copy your computer talks to (usually called `origin`)\n- **Branch** — a separate line of work; `main` is the default primary branch\n- **.gitignore** — a list of files Git should never track (secrets, `node_modules`, etc.)\n\n### The one workflow to memorize\n\n```bash\ngit status                    # What changed?\ngit add .                     # Stage everything for the next save\ngit commit -m \"What you did\"  # Save locally on your Mac\ngit push                      # Upload to GitHub\n```\n\n**Important:** `git commit` does **not** send code to GitHub. Only `git push` does.",
+    "whyUse": "Without Git, one bad edit can erase hours of work. With Git you can:\n\n- **Undo** mistakes — go back to any previous save\n- **Experiment safely** — try ideas on a branch without breaking working code\n- **Collaborate** — teammates work on the same project without overwriting each other\n- **Back up** — `git push` copies your history to GitHub (protects against a dead hard drive)\n- **Deploy** — Vercel watches your GitHub repo and rebuilds your site every time you push",
+    "whenToUse": "Start using Git on **day one** of every project:\n\n- Finished a small feature → `git add .` + `git commit`\n- End of a work session → push to GitHub so your work is backed up\n- Before trying something risky → create a new branch\n- Before deploying to Vercel → code must be on GitHub first\n- Applying for jobs → employers often check your GitHub profile",
     "steps": [
       {
-        "title": "Install and verify Git",
-        "body": "git-scm.com → install. Terminal: git --version. Should print 2.x."
+        "title": "Install Git",
+        "body": "Download from git-scm.com. Open Terminal and run `git --version` — you should see something like `git version 2.x`."
       },
       {
-        "title": "Set identity once",
-        "body": "git config --global user.name 'Your Name' and user.email 'you@email.com' — appears on every commit."
+        "title": "Tell Git who you are (once)",
+        "body": "Run `git config --global user.name 'Your Name'` and `git config --global user.email 'you@email.com'`. This name appears on every commit you make."
       },
       {
-        "title": "Init first repo",
-        "body": "cd git-practice → git init. Hidden .git folder stores all history."
+        "title": "Create a practice folder",
+        "body": "Make a folder called `git-practice`, add a simple `index.html` inside it, then `cd` into that folder in Terminal."
       },
       {
-        "title": "First commit",
-        "body": "Create index.html → git add . → git commit -m 'Add hello page'. git status should say clean."
+        "title": "Start tracking the folder",
+        "body": "Run `git init`. Git creates a hidden `.git` folder — that is where all your save history lives."
       },
       {
-        "title": "Second commit practice",
-        "body": "Edit file → git add . → git commit -m 'Add second paragraph'. git log --oneline shows 2 commits."
+        "title": "Add a .gitignore first",
+        "body": "Create a `.gitignore` file with `node_modules/`, `.env`, and `.DS_Store` inside. This stops secrets and huge folders from ever being committed."
       },
       {
-        "title": "Push to GitHub",
-        "body": "github.com New repo → copy URL → git remote add origin URL → git push -u origin main. Refresh GitHub — files appear."
+        "title": "Make your first commit",
+        "body": "Run `git add .` then `git commit -m 'Add hello page'`. Run `git status` — it should say 'nothing to commit, working tree clean'."
+      },
+      {
+        "title": "Make a second commit",
+        "body": "Edit `index.html`, then `git add .` and `git commit -m 'Add second paragraph'`. Run `git log --oneline` — you should see 2 saves."
+      },
+      {
+        "title": "Create a GitHub repo",
+        "body": "Go to github.com → New repository → name it `git-practice` → do NOT add a README (you already have local files)."
+      },
+      {
+        "title": "Connect and push",
+        "body": "Copy the repo URL. Run `git remote add origin YOUR_URL` then `git push -u origin main`. Refresh GitHub — your files should appear online."
       }
     ],
-    "example": "### .gitignore (create before first commit)\n\n```\nnode_modules/\n.env\n.DS_Store\ndist/\n```\n\n### Good vs bad commit messages\n\n```bash\n# BAD\ngit commit -m \"fix\"\ngit commit -m \"stuff\"\n\n# GOOD\ngit commit -m \"Fix navbar overlap on mobile\"\ngit commit -m \"Add login form with email validation\"\n```\n\n### Amend only when you forgot files in last commit (same message)\n\n```bash\ngit add forgotten-file.js\ngit commit --amend --no-edit\n```",
-    "realWorld": "Linux, React, VS Code use Git. Teams require PRs: branch → review → merge to main. Vercel deploys on push to main automatically.",
-    "commonMistakes": "1. **Committing .env with API keys** — use .gitignore\n2. **Giant weekly commits** — small logical steps\n3. **Never pushing** — GitHub is backup + deploy hook\n4. **Vague messages** — future you needs context\n5. **Committing node_modules** — huge, reproducible via npm install",
-    "tryIt": "Folder git-practice + index.html → git init → add + commit → edit → second commit → git log --oneline (2 lines). Bonus: GitHub repo + push. Add .gitignore with node_modules/ before pushing a Node project.",
+    "example": "### add → commit → push (what each step really does)\n\n| Command | What it does | Where code goes |\n|---------|--------------|-----------------|\n| `git add .` | Picks files for the next save | Staging area (temporary) |\n| `git commit -m \"msg\"` | Saves a snapshot with a message | Your Mac only |\n| `git push` | Uploads commits | GitHub |\n\n### A full session from scratch\n\n```bash\n# 1. Start tracking\ngit init\n\n# 2. Check what Git sees\ngit status\n\n# 3. Save locally (do this every time you finish something)\ngit add .\ngit commit -m \"Add contact form to homepage\"\n\n# 4. Upload to GitHub (do this when you want backup or deploy)\ngit push\n```\n\n### .gitignore — always create this early\n\n```\nnode_modules/\n.env\n.env.local\n.DS_Store\n.next/\n```\n\nGit will completely ignore these files. They never get committed, never get pushed.\n\n### Good vs bad commit messages\n\n```bash\n# BAD — future you will not know what changed\ngit commit -m \"fix\"\ngit commit -m \"stuff\"\n\n# GOOD — describes the actual change\ngit commit -m \"Fix navbar overlap on mobile screens\"\ngit commit -m \"Add login form with email validation\"\n```\n\n### Fix: \"Permission denied\" (403) when pushing\n\n```\nremote: Permission to someone-else/project.git denied to YourAccount\nfatal: unable to access '...': The requested URL returned error: 403\n```\n\n**What this means:** Your Mac is logged into GitHub as **YourAccount**, but the repo belongs to **someone-else**. You do not have write access — like trying to upload to someone else's Google Drive.\n\n**Fix options:**\n\n1. **Your own project** — create a repo under your account, then:\n   `git remote set-url origin https://github.com/YOUR_USERNAME/project.git`\n2. **Their project** — ask the owner to add you as a collaborator, or fork the repo to your account\n3. **Wrong login** — run `gh auth login` and sign in with the account that owns the repo",
+    "realWorld": "Linux, React, VS Code, and this DevLearn app all use Git. At companies, you push a branch, open a pull request, teammates review your code, then it merges to main. Vercel deploys automatically every time you push to main.",
+    "commonMistakes": "1. **Thinking commit = push** — `git commit` saves locally only. You still need `git push` to reach GitHub.\n\n2. **Committing secrets** — never commit `.env` files with API keys. Add them to `.gitignore`.\n\n3. **Committing node_modules** — it is huge (thousands of files). Add `node_modules/` to `.gitignore`; teammates run `npm install` instead.\n\n4. **403 permission denied** — you are logged into the wrong GitHub account, or pushing to someone else's repo without access.\n\n5. **Vague commit messages** — `git commit -m \"fix\"` tells you nothing six months later.\n\n6. **Never pushing** — local Git alone does not protect you if your laptop dies.",
+    "tryIt": "### Practice — do every step in order\n\n1. Create folder `git-practice` with a simple `index.html`\n2. `cd git-practice` → `git init`\n3. Create `.gitignore` with `node_modules/` and `.env` inside\n4. `git add .` → `git commit -m \"Add hello page\"`\n5. Edit `index.html` — add a second paragraph\n6. `git add .` → `git commit -m \"Add second paragraph\"`\n7. `git log --oneline` — confirm you see **2 commits**\n\n**Bonus:** Create a free GitHub repo under **your** account, run `git remote add origin URL`, then `git push -u origin main`. Open github.com and confirm your files are there.",
     "quiz": [
       {
-        "question": "git commit saves…",
+        "question": "git commit saves your code…",
         "options": [
-          "To GitHub only",
-          "A local snapshot of staged files",
-          "Browser cache",
-          "CSS"
+          "Directly to GitHub",
+          "Locally on your computer only",
+          "In the browser",
+          "In package.json"
         ],
         "answer": 1
       },
       {
-        "question": "git push sends commits to…",
+        "question": "git push sends your commits to…",
         "options": [
           "VS Code",
-          "Remote like GitHub",
-          "npm",
-          "DNS"
+          "GitHub (remote repository)",
+          "npm registry",
+          "Your .gitignore file"
         ],
         "answer": 1
       },
       {
         "question": ".gitignore tells Git to…",
         "options": [
-          "Delete files",
-          "Skip tracking certain paths",
-          "Format code",
-          "Run build"
+          "Delete files from your folder",
+          "Skip tracking certain files",
+          "Format your code",
+          "Run npm install"
+        ],
+        "answer": 1
+      },
+      {
+        "question": "A 403 'Permission denied' on git push usually means…",
+        "options": [
+          "Git is not installed",
+          "Wrong GitHub account or no write access",
+          "You need to run npm install",
+          "Your HTML has a syntax error"
         ],
         "answer": 1
       },
@@ -394,16 +416,6 @@ export const getting_startedLessons: Lesson[] = [
           "Skip Live Demo",
           "Memorize without coding",
           "Skip to React"
-        ],
-        "answer": 0
-      },
-      {
-        "question": "After this lesson you should be able to…",
-        "options": [
-          "Explain it in your own words",
-          "Only copy-paste code",
-          "Ignore edge cases",
-          "Avoid practice"
         ],
         "answer": 0
       }
@@ -416,97 +428,105 @@ export const getting_startedLessons: Lesson[] = [
     "track": "getting-started",
     "level": "base",
     "order": 5,
-    "estimatedMinutes": 30,
-    "summary": "npm installs libraries and runs scripts for modern JavaScript projects. This lesson covers Node install, package.json, dependencies vs devDependencies, node_modules, and the commands every React/Next app uses.",
+    "estimatedMinutes": 38,
+    "summary": "npm lets you download ready-made JavaScript libraries (like React) and run project commands (like starting a dev server). This lesson explains Node, npm, package.json, and node_modules in plain English — no jargon.",
     "objectives": [
-      "Install Node LTS and verify node and npm versions",
-      "Create package.json with npm init -y",
-      "Install, use, and uninstall a package locally",
-      "Run npm run dev and explain why node_modules is gitignored"
+      "Explain what Node.js and npm do in simple terms",
+      "Create a package.json and install your first package",
+      "Understand the difference between npm install and npm run",
+      "Know why node_modules is huge and must stay in .gitignore"
     ],
-    "whatIs": "### npm = Node Package Manager\n\nInstalling **Node.js** from nodejs.org (LTS) gives you:\n- **node** — runs JavaScript outside the browser\n- **npm** — downloads packages from the registry\n\n### package.json — project recipe\n\n```json\n{\n  \"name\": \"my-todo-app\",\n  \"version\": \"1.0.0\",\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\",\n    \"next\": \"^16.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.0.0\"\n  }\n}\n```\n\n| Field | Purpose |\n|-------|---------|\n| dependencies | Needed at runtime in production |\n| devDependencies | Build/test tools only |\n| scripts | Shortcuts: npm run dev |\n\n### node_modules\n\nFolder containing **all installed code** — can be 100MB–1GB. Never commit it; teammates run `npm install` to recreate from package.json + package-lock.json.",
-    "whyUse": "Reuse battle-tested libraries (dates, icons, React itself). One npm install pulls hundreds of deps. Vercel runs npm install && npm run build on every deploy.",
-    "whenToUse": "Any project with package.json — React, Next, Angular, Vite, tooling (TypeScript, Tailwind, ESLint).",
+    "whatIs": "### Three things to understand first\n\nMost beginners confuse these. Keep them separate:\n\n| Thing | What it is | Simple analogy |\n|-------|------------|----------------|\n| **Node.js** | Runs JavaScript on your computer (not in a browser) | A JavaScript engine for your Mac |\n| **npm** | Downloads and manages code libraries (packages) | An app store for JavaScript code |\n| **package.json** | A list of what your project needs | A shopping list + recipe card |\n\n```\nYou write code  →  package.json lists what you need  →  npm install downloads it  →  node_modules folder fills up\n```\n\n### What is a \"package\"?\n\nA **package** (also called a **library** or **dependency**) is someone else's code you reuse instead of writing from scratch.\n\n| Need | Package example | Without npm you would… |\n|------|-----------------|------------------------|\n| Build a UI | react | Write thousands of lines yourself |\n| Format dates | dayjs | Write date math by hand |\n| Icons | lucide-react | Draw every icon manually |\n\n### Install Node.js — you get npm free\n\nDownload **LTS** (Long Term Support) from [nodejs.org](https://nodejs.org). After install, Terminal gives you two commands:\n\n```bash\nnode --version    # e.g. v22.x — runs JavaScript files\nnpm --version     # e.g. 10.x — installs packages\n```\n\n### package.json — your project's shopping list\n\n```json\n{\n  \"name\": \"my-todo-app\",\n  \"version\": \"1.0.0\",\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\",\n    \"next\": \"^16.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.0.0\"\n  }\n}\n```\n\n| Section | Plain English |\n|---------|---------------|\n| **dependencies** | Code your app needs to run in production (React, Next.js) |\n| **devDependencies** | Tools only used while building (TypeScript, ESLint) — not shipped to users |\n| **scripts** | Shortcuts you run with `npm run <name>` |\n\n### node_modules — the downloaded code folder\n\nWhen you run `npm install`, npm creates a `node_modules/` folder containing **all** downloaded package code.\n\n- Can be **hundreds of MB** (React alone pulls in many sub-packages)\n- **Never commit to Git** — add node_modules/ to your .gitignore file\n- Teammates run npm install to recreate it from package.json\n- package-lock.json pins exact versions so everyone gets identical installs\n\n**Key rule:** You edit package.json. npm fills node_modules. You never hand-edit files inside node_modules.",
+    "whyUse": "Nobody writes everything from scratch. Modern web apps use hundreds of packages:\n\n- **React** — UI components\n- **Next.js** — routing, server rendering\n- **Tailwind** — styling utilities\n- **date-fns, axios, lodash** — dates, HTTP, utilities\n\nOne command (`npm install`) downloads everything. One command (`npm run dev`) starts your dev server. Vercel runs the same commands automatically when you deploy.",
+    "whenToUse": "Use npm whenever you see a `package.json` file — which means almost every modern JavaScript project:\n\n- **Starting a React, Next.js, or Angular app**\n- **Cloning a repo from GitHub** — always run `npm install` first\n- **Adding a new library** — `npm install package-name`\n- **Running the project** — `npm run dev` or `npm start`",
     "steps": [
       {
-        "title": "Install Node LTS",
-        "body": "nodejs.org → LTS download → install. Terminal: node --version and npm --version."
+        "title": "Install Node.js LTS",
+        "body": "Go to nodejs.org → download LTS → install. Open Terminal: run `node --version` and `npm --version`. Both should print version numbers."
       },
       {
-        "title": "Create empty project",
-        "body": "mkdir npm-test && cd npm-test && npm init -y — creates package.json with defaults."
+        "title": "Create a practice folder",
+        "body": "Run `mkdir npm-test && cd npm-test`. You are now inside an empty project folder."
       },
       {
-        "title": "Install dayjs",
-        "body": "npm install dayjs — adds to node_modules and dependencies in package.json. package-lock.json pins exact versions."
+        "title": "Create package.json",
+        "body": "Run `npm init -y`. The `-y` flag accepts all defaults. This creates `package.json` — your project's shopping list."
       },
       {
-        "title": "Write a script file",
-        "body": "Create index.js: const dayjs = require('dayjs'); console.log(dayjs().format('YYYY-MM-DD'));"
+        "title": "Install your first package",
+        "body": "Run `npm install dayjs`. Watch: npm downloads dayjs into `node_modules/` and adds it to `dependencies` in package.json. A `package-lock.json` file also appears."
       },
       {
-        "title": "Run with node",
-        "body": "node index.js — prints today's date. Proves package import works."
+        "title": "Use the package in code",
+        "body": "Create `index.js` with: `const dayjs = require('dayjs'); console.log(dayjs().format('YYYY-MM-DD'));`"
       },
       {
-        "title": "Add npm script",
-        "body": "In package.json scripts add \"start\": \"node index.js\". Run npm run start — same output, standard pattern."
+        "title": "Run your file with Node",
+        "body": "Run `node index.js`. Today's date prints in Terminal. This proves the downloaded package works."
+      },
+      {
+        "title": "Add an npm script shortcut",
+        "body": "In package.json, under `scripts`, add `\"start\": \"node index.js\"`. Now run `npm run start` — same output, but using a named shortcut."
+      },
+      {
+        "title": "Add node_modules to .gitignore",
+        "body": "Create `.gitignore` with `node_modules/` inside. This folder is recreated by `npm install` — never push it to GitHub."
       }
     ],
-    "example": "### Command cheat sheet\n\n```bash\nnpm install              # all deps from lock file\nnpm install axios        # add dependency\nnpm install -D vitest    # devDependency\nnpm uninstall axios\nnpm run dev              # runs \"dev\" script\nnpm update               # bump within semver ranges\n```\n\n### After cloning any repo\n\n```bash\ngit clone <url>\ncd <project>\nnpm install    # always first step\nnpm run dev    # start local server\n```",
-    "realWorld": "DevLearn has 500+ packages in node_modules from one npm install. CI/CD and Vercel repeat install + build on every push. lock file keeps teammates on identical versions.",
-    "commonMistakes": "1. **Committing node_modules** — add to .gitignore\n2. **Global install habit** — prefer local npm install pkg\n3. **Deleting package-lock.json** — breaks reproducible builds\n4. **Wrong Node version** — use LTS; check .nvmrc if present\n5. **Running npm start vs npm run start** — start is special alias; custom scripts need npm run",
-    "tryIt": "### Programming task (~15 min)\n\n**Goal:** Prove you understand npm & Package Managers by writing code, not just reading.\n\n**Part A — Run** — Open DevTools Console (F12). Type the example from the lesson manually.\n\n**Part B — Modify** — Change one value, name, or class in the npm & Package Managers example. Observe what breaks or improves.\n\n**Part C — Extend** — Add one feature related to npm & Package Managers: extra element, log line, validation, or UI state.\n\n**Done when:** You can explain npm & Package Managers to a friend while pointing at your code.\n\n**Bonus:** Comment each new line with why you added it.",
+    "example": "### npm install vs npm run — do not mix these up\n\n| Command | What it does | When to use |\n|---------|--------------|-------------|\n| `npm install` | Downloads packages into node_modules | First time setup, after cloning a repo, adding a new package |\n| `npm install axios` | Downloads one specific package | When you need a new library |\n| `npm run dev` | Runs the \"dev\" script from package.json | Starting your local dev server |\n| `npm run build` | Runs the \"build\" script | Creating production files before deploy |\n| `npm start` | Runs the \"start\" script (special shortcut) | Starting a production server |\n\n### Commands you will use every day\n\n```bash\nnpm install              # Install everything listed in package.json\nnpm install lodash       # Add lodash package\nnpm uninstall lodash     # Remove lodash\nnpm run dev              # Start dev server (script name varies per project)\nnpm run build            # Build for production\n```\n\n### First time opening any GitHub project\n\n```bash\ngit clone https://github.com/someone/project.git\ncd project\nnpm install      # Step 1 — always do this first\nnpm run dev      # Step 2 — start the app\n```\n\nWithout `npm install`, the project will crash — `node_modules` is not on GitHub (it is gitignored).\n\n### What DevLearn's package.json scripts do\n\n```json\n\"scripts\": {\n  \"dev\": \"next dev\",           // npm run dev → local site at localhost:3000\n  \"build\": \"next build\",       // npm run build → production files\n  \"start\": \"next start\"        // npm start → run production build locally\n}\n```",
+    "realWorld": "This DevLearn app has 500+ packages inside node_modules — React, Next.js, Tailwind, Sandpack, and more. You installed them all with one `npm install`. When Vercel deploys, it runs `npm install` then `npm run build` automatically on every git push.",
+    "commonMistakes": "1. **Confusing npm install with npm run** — install downloads packages; run executes a script from package.json.\n\n2. **Committing node_modules to Git** — it is huge (often 200MB+). Add `node_modules/` to `.gitignore`. Others run `npm install` to recreate it.\n\n3. **Skipping npm install after git clone** — the #1 reason a cloned project \"does not work\". Always `npm install` first.\n\n4. **Deleting package-lock.json** — this file locks exact package versions. Keep it in Git so teammates get identical installs.\n\n5. **Installing globally when local is better** — prefer `npm install package-name` (local to project) over `npm install -g` unless you truly need a CLI tool everywhere.\n\n6. **Editing files inside node_modules** — your changes get wiped on next `npm install`. Never edit there.\n\n7. **\"command not found: npm\"** — Node.js is not installed. Download LTS from nodejs.org and restart Terminal.",
+    "tryIt": "### Practice — do every step in order\n\n1. Create folder `npm-test` → `cd npm-test`\n2. `npm init -y` — confirm `package.json` was created\n3. `npm install dayjs` — confirm `node_modules/` folder appeared\n4. Create `index.js`: `const dayjs = require('dayjs'); console.log(dayjs().format('YYYY-MM-DD'));`\n5. `node index.js` — today's date should print\n6. Open `package.json` — find `dayjs` under `dependencies`\n7. Create `.gitignore` with `node_modules/` inside\n\n**Bonus:** Add `\"start\": \"node index.js\"` to scripts, then run `npm run start` — same result as step 5.",
     "quiz": [
       {
-        "question": "package.json lists…",
+        "question": "npm is mainly used to…",
         "options": [
-          "HTML tags",
-          "Dependencies and scripts",
-          "DNS records",
-          "Git branches"
+          "Write HTML",
+          "Download and manage JavaScript packages",
+          "Deploy to Vercel directly",
+          "Replace Git"
         ],
         "answer": 1
       },
       {
         "question": "node_modules contains…",
         "options": [
-          "Git history",
-          "Installed package source code",
-          "Browser cache",
-          "Only CSS"
+          "Your Git commit history",
+          "Downloaded package code",
+          "Browser bookmarks",
+          "Only your own source files"
         ],
         "answer": 1
       },
       {
-        "question": "npm run dev runs…",
+        "question": "npm install does…",
         "options": [
-          "A script named dev from package.json",
-          "Deletes project",
-          "Opens GitHub",
-          "Formats disk"
+          "Runs the dev server",
+          "Downloads packages listed in package.json",
+          "Commits code to GitHub",
+          "Opens VS Code"
         ],
-        "answer": 0
+        "answer": 1
       },
       {
-        "question": "Best way to learn this topic?",
+        "question": "npm run dev does…",
         "options": [
-          "Read + run every example",
-          "Skip Live Demo",
-          "Memorize without coding",
-          "Skip to React"
+          "Downloads React from the internet",
+          "Runs the 'dev' script from package.json",
+          "Deletes node_modules",
+          "Creates a .git folder"
         ],
-        "answer": 0
+        "answer": 1
       },
       {
-        "question": "After this lesson you should be able to…",
+        "question": "node_modules should be gitignored because…",
         "options": [
-          "Explain it in your own words",
-          "Only copy-paste code",
-          "Ignore edge cases",
-          "Avoid practice"
+          "It contains passwords",
+          "It is huge and recreated by npm install",
+          "Git cannot read JavaScript",
+          "npm deletes it on push"
         ],
-        "answer": 0
+        "answer": 1
       }
     ],
     "playground": "none"
@@ -517,15 +537,15 @@ export const getting_startedLessons: Lesson[] = [
     "track": "getting-started",
     "level": "base",
     "order": 6,
-    "estimatedMinutes": 28,
-    "summary": "Real projects follow conventions so anyone can find pages, components, and config in seconds. This lesson maps a Next.js-style tree — app routes, components, public, lib — and how to plan structure for your own apps.",
+    "estimatedMinutes": 30,
+    "summary": "Every real project organizes files into predictable folders — pages, components, images, config. This lesson maps a Next.js project tree so you are never lost opening a new codebase.",
     "objectives": [
       "Navigate root config files: package.json, tsconfig, next.config",
       "Explain app/ or src/app/ as URL-based routing",
       "Place static assets in public/ and UI in components/",
       "Sketch a sensible folder tree for a new app idea"
     ],
-    "whatIs": "### Why structure matters\n\nBad: 50 files in one folder — stuff1.js, new-final-v2.js. Good: predictable paths — components/Button.tsx, lib/api.ts.\n\n**Convention over chaos** — teams assume:\n- Pages live under **app/** or **pages/**\n- Reusable UI in **components/**\n- Static files in **public/**\n- Shared logic in **lib/** or **utils/**\n\n### Typical Next.js layout\n\n```\nmy-app/\n├── package.json          # deps + scripts\n├── tsconfig.json         # TypeScript config\n├── next.config.ts        # framework settings\n├── public/               # favicon, images (URL /logo.png)\n├── src/\n│   ├── app/              # routes: app/about/page.tsx → /about\n│   ├── components/       # Navbar, Card, Button\n│   └── lib/              # helpers, API client\n└── .gitignore\n```\n\n### File → URL mapping (App Router)\n\n```\nsrc/app/page.tsx           → /\nsrc/app/about/page.tsx     → /about\nsrc/app/blog/[slug]/page.tsx → /blog/hello-world\n```\n\nBracket folders = **dynamic segments** (you will use these in React track).",
+    "whatIs": "### Why folder structure matters\n\n**Bad project:** 50 files in one folder named `stuff1.js`, `new-final-v2.js`, `backup-old.js`. Nobody can find anything.\n\n**Good project:** Every file has a predictable home. Open any professional repo and you will know where to look within minutes.\n\n### The four folders you will always see\n\n| Folder | What goes inside | Example |\n|--------|------------------|---------|\n| **app/** or **src/app/** | Pages (each folder = a URL) | `app/about/page.tsx` → `/about` |\n| **components/** | Reusable UI pieces | `Button.tsx`, `Navbar.tsx` |\n| **public/** | Images, favicon (served as-is) | `public/logo.png` → `yoursite.com/logo.png` |\n| **lib/** or **utils/** | Helper functions, API code | `formatDate.ts`, `api.ts` |\n\n### Typical Next.js layout\n\n```\nmy-app/\n├── package.json          # deps + scripts\n├── tsconfig.json         # TypeScript config\n├── next.config.ts        # framework settings\n├── public/               # favicon, images (URL /logo.png)\n├── src/\n│   ├── app/              # routes: app/about/page.tsx → /about\n│   ├── components/       # Navbar, Card, Button\n│   └── lib/              # helpers, API client\n└── .gitignore\n```\n\n### File → URL mapping (App Router)\n\n```\nsrc/app/page.tsx           → /\nsrc/app/about/page.tsx     → /about\nsrc/app/blog/[slug]/page.tsx → /blog/hello-world\n```\n\nBracket folders = **dynamic segments** (you will use these in React track).",
     "whyUse": "Scales from solo projects to 100-person teams. Interviewers scan repos for organization. CLI tools (create-next-app) generate the same shape — learn once, navigate everywhere.",
     "whenToUse": "Starting React/Next/Angular; joining a team; open-sourcing portfolio work.",
     "steps": [
@@ -618,15 +638,15 @@ export const getting_startedLessons: Lesson[] = [
     "track": "getting-started",
     "level": "base",
     "order": 7,
-    "estimatedMinutes": 30,
-    "summary": "Chrome DevTools is how professionals inspect HTML/CSS, catch JS errors, and audit network traffic. This lesson walks Elements, Console, Network, device mode, and breakpoints — skills you will use every debugging session.",
+    "estimatedMinutes": 32,
+    "summary": "DevTools is a built-in debugger inside Chrome and Firefox. This lesson shows you how to inspect HTML/CSS, read JavaScript errors, and check network requests — skills you will use every single day as a developer.",
     "objectives": [
       "Open DevTools with F12 or Cmd+Option+I",
       "Inspect and temporarily edit HTML/CSS in Elements",
       "Read errors and run commands in Console",
       "Analyze requests, status, and timing in Network"
     ],
-    "whatIs": "### DevTools = built-in browser debugger\n\nOpen: **F12**, **Cmd+Option+I** (Mac), **Ctrl+Shift+I** (Win), or right-click → Inspect.\n\n| Tab | Use when |\n|-----|----------|\n| **Elements** | Wrong layout, wrong HTML, test CSS |\n| **Console** | JS errors, quick experiments, console.log |\n| **Network** | Slow page, failed fetch, status codes |\n| **Sources** | Breakpoints, step through code |\n| **Application** | localStorage, cookies (later) |\n\n### Elements workflow\n\n1. Select element in tree (or click pointer icon → click page)\n2. **Styles** panel — toggle properties, see overridden rules struck through\n3. **Computed** — final values after cascade\n4. Edits are **temporary** — copy fixes to your real CSS file\n\n### Console is a live JS REPL\n\n```javascript\ndocument.title = \"Testing DevTools\";\ndocument.querySelectorAll('a').length;\nconsole.log({ clicked: true, at: Date.now() });\n```\n\nRed messages = **errors** — click stack trace to jump to Sources line.",
+    "whatIs": "### DevTools = your built-in debugger\n\nEvery browser has DevTools built in. Open it with:\n- **F12** (Windows/Linux)\n- **Cmd + Option + I** (Mac)\n- Right-click any element → **Inspect**\n\n### Which tab to open when something breaks\n\n| Problem | Open this tab | What to look for |\n|---------|---------------|------------------|\n| Button does nothing | **Console** | Red error messages |\n| Layout looks wrong | **Elements** | HTML structure + CSS rules |\n| Data not loading | **Network** | Failed requests, status codes |\n| Page slow on mobile | **Device toolbar** | Responsive width testing |\n| Complex JS bug | **Sources** | Breakpoints to pause code |\n\n### Elements workflow\n\n1. Select element in tree (or click pointer icon → click page)\n2. **Styles** panel — toggle properties, see overridden rules struck through\n3. **Computed** — final values after cascade\n4. Edits are **temporary** — copy fixes to your real CSS file\n\n### Console is a live JS REPL\n\n```javascript\ndocument.title = \"Testing DevTools\";\ndocument.querySelectorAll('a').length;\nconsole.log({ clicked: true, at: Date.now() });\n```\n\nRed messages = **errors** — click stack trace to jump to Sources line.",
     "whyUse": "Fix layout without guessing. See exact line of JS crash. Prove API returned 404 vs CORS. Simulate mobile without a device. No DevTools = blind debugging.",
     "whenToUse": "Button dead → Console. Layout broken → Elements. Data missing → Network. Performance → Network waterfall + Performance tab.",
     "steps": [
@@ -724,15 +744,15 @@ export const getting_startedLessons: Lesson[] = [
     "track": "getting-started",
     "level": "base",
     "order": 8,
-    "estimatedMinutes": 35,
-    "summary": "Deployment puts your app on a public HTTPS URL. This lesson connects GitHub to Vercel, explains build vs dev, environment variables, and the push-to-deploy loop professionals use daily.",
+    "estimatedMinutes": 36,
+    "summary": "Your code on your laptop is invisible to the world. Deployment puts it on a public URL anyone can visit. This lesson connects GitHub to Vercel and explains the push → auto-deploy workflow professionals use.",
     "objectives": [
       "Push a tested project to GitHub",
       "Import repo on Vercel and complete first deploy",
       "Run npm run build locally before deploying",
       "Set environment variables in Vercel dashboard, not in code"
     ],
-    "whatIs": "### Deployment = code on a server the world can reach\n\n**Local:** http://localhost:3000 — only your machine.\n**Production:** https://yourapp.vercel.app — global CDN, HTTPS, optimized build.\n\n### Vercel pipeline (on git push)\n\n```\ngit push origin main\n    ↓\nVercel detects commit\n    ↓\nnpm install\n    ↓\nnpm run build\n    ↓\nDeploy static/server output to edge network\n    ↓\nLive URL updated (~1–2 min)\n```\n\n### Dev vs production\n\n| | npm run dev | Production (Vercel) |\n|---|-------------|---------------------|\n| URL | localhost | *.vercel.app |\n| Build | Fast, unoptimized | Minified, cached |\n| Errors | Verbose overlays | User-facing pages |\n| Audience | You | Everyone |\n\n### Environment variables\n\nSecrets (API keys, database URLs) go in **Vercel → Project → Settings → Environment Variables** — never committed in .env to Git. Vercel injects them at build/runtime.",
+    "whatIs": "### Local vs live — two different worlds\n\n| | **On your laptop** | **Deployed (live)** |\n|---|---------------------|---------------------|\n| **URL** | localhost:3000 | yourapp.vercel.app |\n| **Who can see it?** | Only you | Anyone on the internet |\n| **How to start** | `npm run dev` | Automatic on git push |\n| **Speed** | Fast reload for editing | Optimized for visitors |\n\n**Deployment** = putting your code on a public server so the world can access it.\n\n### What happens when you push to GitHub (if Vercel is connected)\n\n```\nYou: git push\n  ↓\nVercel sees the new commit\n  ↓\nVercel runs: npm install  (downloads packages)\n  ↓\nVercel runs: npm run build  (creates production files)\n  ↓\nYour site updates at yourapp.vercel.app (~1–2 minutes)\n```\n\n### Dev vs production\n\n| | npm run dev | Production (Vercel) |\n|---|-------------|---------------------|\n| URL | localhost | *.vercel.app |\n| Build | Fast, unoptimized | Minified, cached |\n| Errors | Verbose overlays | User-facing pages |\n| Audience | You | Everyone |\n\n### Environment variables\n\nSecrets (API keys, database URLs) go in **Vercel → Project → Settings → Environment Variables** — never committed in .env to Git. Vercel injects them at build/runtime.",
     "whyUse": "Portfolio URLs for resumes. Share demos without sending zip files. Preview deployments per PR. Same workflow from hobby to production scale.",
     "whenToUse": "Project builds locally, ready to share. Learning CI/CD basics. Client or employer needs a live link.",
     "steps": [
