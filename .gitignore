@@ -1,1 +1,49 @@
+# dependencies
 node_modules
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# next.js
+.next
+out
+
+# production
+build
+dist
+
+# env files
+.env
+.env.*
+!.env.example
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# testing
+coverage
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# vercel
+.vercel
+
+# misc
+.DS_Store
+*.pem
+*.log
+
+# ide
+.idea
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
